@@ -24,12 +24,11 @@ public class QuizService {
     public static final int GENERAL_PER_TOPIC = 5;         // вопросов из каждой темы
 
     private final WordRepository words;
-    private final QuestionFactory factory;
+    private final QuestionFactory factory = new QuestionFactory();
     private final Map<Long, Quiz> active = new HashMap<>();
 
     public QuizService(WordRepository words) {
         this.words = words;
-        this.factory = new QuestionFactory(words.getAllWords());
     }
 
     public Quiz getActive(long userId) { return active.get(userId); }
@@ -38,7 +37,9 @@ public class QuizService {
     /** Тест текущего (последнего открытого) блока: по всем открытым словам темы. */
     public BlockQuiz startBlockQuiz(User user, Topic topic) {
         int opened = user.getOpenedBlocks(topic);
-        List<Question> questions = factory.createAll(topic.getWordsUpTo(opened));
+        List<Word> openedWords = topic.getWordsUpTo(opened);
+        // Неверные варианты — только из открытых слов этой же темы
+        List<Question> questions = factory.createAll(openedWords, openedWords);
         BlockQuiz quiz = new BlockQuiz(topic, opened, questions);
         active.put(user.getId(), quiz);
         return quiz;
@@ -63,7 +64,9 @@ public class QuizService {
         for (Topic t : words.getTopics()) {
             List<Word> opened = new ArrayList<>(t.getWordsUpTo(user.getOpenedBlocks(t)));
             Collections.shuffle(opened);
-            questions.addAll(factory.createAll(opened.subList(0, Math.min(GENERAL_PER_TOPIC, opened.size()))));
+            List<Word> chosen = opened.subList(0, Math.min(GENERAL_PER_TOPIC, opened.size()));
+            // Варианты ответа — из открытых слов той же темы
+            questions.addAll(factory.createAll(chosen, t.getWordsUpTo(user.getOpenedBlocks(t))));
         }
         Collections.shuffle(questions);
         GeneralQuiz quiz = new GeneralQuiz(questions);
@@ -72,7 +75,12 @@ public class QuizService {
     }
 
     public MarathonQuiz startMarathon(User user) {
-        MarathonQuiz quiz = new MarathonQuiz(factory.createAll(words.getAllWords()));
+        List<Question> questions = new ArrayList<>();
+        for (Topic t : words.getTopics()) {
+            questions.addAll(factory.createAll(t.getAllWords(), t.getAllWords()));
+        }
+        Collections.shuffle(questions);
+        MarathonQuiz quiz = new MarathonQuiz(questions);
         active.put(user.getId(), quiz);
         return quiz;
     }

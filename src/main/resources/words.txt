@@ -587,3 +587,104 @@ zoo;зоопарк
 restaurant;ресторан
 cafe;кафе
 district;район
+#Магазин и покупки|🛒
+shop;магазин
+store;лавка
+supermarket;супермаркет
+market;рынок
+mall;торговый центр
+bakery;булочная
+butcher;мясной магазин
+grocery;продуктовый магазин
+bookstore;книжный магазин
+kiosk;киоск
+department;отдел
+cashier;кассир
+seller;продавец
+customer;покупатель
+manager;управляющий
+price;цена
+cost;стоимость
+cheap;дешёвый
+expensive;дорогой
+free;бесплатный
+sale;распродажа
+discount;скидка
+bargain;выгодная покупка
+offer;предложение
+deal;сделка
+money;деньги
+cash;наличные
+card;банковская карта
+coin;монета
+banknote;банкнота
+change;сдача
+receipt;чек
+bill;счёт
+tax;налог
+payment;оплата
+pay;платить
+buy;покупать
+sell;продавать
+spend;тратить
+save;копить
+owe;быть должным
+borrow;занимать
+lend;одалживать
+cart;тележка
+basket;корзина
+plastic bag;пакет
+package;упаковка
+box;коробка
+bottle;бутылка
+can;консервная банка
+jar;стеклянная банка
+barrel;бочка
+weight;вес
+kilogram;килограмм
+gram;грамм
+liter;литр
+piece;кусок
+slice;ломтик
+pack;пачка
+dozen;дюжина
+half;половина
+quarter;четверть
+whole;целый
+fresh;свежий
+rotten;гнилой
+ripe;спелый
+frozen;замороженный
+canned;консервированный
+organic;органический
+brand;бренд
+product;продукт
+goods;товары
+quality;качество
+choice;выбор
+list;список
+queue;очередь
+open;открыто
+closed;закрыто
+entrance;вход
+exit;выход
+shop window;витрина
+counter;прилавок
+gift shop;магазин подарков
+souvenir;сувенир
+exchange;обмен
+refund;возврат денег
+warranty;гарантия
+delivery;доставка
+order;заказ
+online;онлайн
+price tag;ценник
+checkout;касса
+shopping;покупки
+coupon;купон
+wholesale;оптом
+retail;в розницу
+second-hand;подержанный
+loyalty card;карта лояльности
+tip;чаевые
+gift card;подарочная карта

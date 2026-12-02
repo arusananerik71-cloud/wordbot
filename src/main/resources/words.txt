@@ -1193,3 +1193,104 @@ passport control;паспортный контроль
 jet lag;смена часовых поясов
 shuttle;трансфер
 voyage;морское путешествие
+#Распространённые глаголы|🏃
+be;быть
+have;иметь
+do;делать
+make;создавать
+go;идти
+come;приходить
+get;получать
+give;давать
+take;брать
+put;класть
+say;сказать
+tell;рассказывать
+ask;спрашивать
+reply;отвечать
+see;видеть
+look;смотреть
+observe;наблюдать
+hear;слышать
+listen;слушать
+feel;чувствовать
+touch;трогать
+smell;нюхать
+taste;пробовать на вкус
+know;знать
+think;думать
+believe;верить
+remember;помнить
+forget;забывать
+want;хотеть
+need;нуждаться
+like;нравиться
+adore;обожать
+hate;ненавидеть
+hope;надеяться
+wish;желать
+try;пытаться
+begin;начинать
+start;запускать
+finish;заканчивать
+continue;продолжать
+give up;сдаваться
+close;закрывать
+turn on;включать
+turn off;выключать
+find;находить
+lose;терять
+keep;хранить
+leave;покидать
+remain;оставаться
+live;жить
+die;умирать
+eat;есть
+drink;пить
+bake;печь
+wash;мыть
+tidy;убирать
+sit;сидеть
+stand;стоять
+lie;лежать
+run;бежать
+jump;прыгать
+fly;летать
+swim;плавать
+climb;лазить
+fall;падать
+carry;нести
+bring;приносить
+send;отправлять
+receive;принимать
+show;показывать
+hide;прятаться
+choose;выбирать
+decide;решать для себя
+replace;заменять
+move;двигаться
+use;использовать
+earn;зарабатывать
+play;играть
+sing;петь
+dance;танцевать
+laugh;смеяться
+cry;плакать
+grin;ухмыляться
+call;звонить
+greet;приветствовать
+expect;ожидать
+follow;следовать
+pull;тянуть
+push;толкать
+build;строить
+break;ломать
+chop;рубить
+realize;осознавать
+enter;входить
+wake up;просыпаться
+get up;вставать
+enjoy;наслаждаться
+share;делиться
+join;присоединяться
+throw;бросать

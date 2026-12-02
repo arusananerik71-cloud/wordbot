@@ -284,3 +284,104 @@ pleasure;удовольствие
 sure;уверенный
 right;верно
 wrong;неверно
+#Одежда|👕
+clothes;одежда
+shirt;рубашка
+t-shirt;футболка
+blouse;блузка
+sweater;свитер
+jacket;куртка
+coat;пальто
+raincoat;плащ
+suit;костюм
+dress;платье
+skirt;юбка
+trousers;брюки
+jeans;джинсы
+shorts;шорты
+underwear;нижнее бельё
+socks;носки
+tights;колготки
+pajamas;пижама
+vest;жилет
+hoodie;толстовка
+cardigan;кардиган
+scarf;шарф
+gloves;перчатки
+mittens;варежки
+hat;шляпа
+cap;кепка
+beanie;шапка
+belt;ремень
+tie;галстук
+bow tie;галстук-бабочка
+bag;сумка
+backpack;рюкзак
+wallet;кошелёк
+purse;женская сумочка
+umbrella;зонт
+shoes;туфли
+boots;ботинки
+sneakers;кроссовки
+sandals;сандалии
+slippers;тапочки
+high heels;каблуки
+sole;подошва
+lace;шнурок
+button;пуговица
+zipper;застёжка-молния
+pocket;карман
+sleeve;рукав
+collar;воротник
+hem;подол
+fabric;ткань
+cotton;хлопок
+wool;шерсть
+silk;шёлк
+leather;натуральная кожа
+fur;мех
+linen;лён
+size;размер
+fashion;мода
+style;стиль
+uniform;форма
+costume;костюм для маскарада
+swimsuit;купальник
+swimming trunks;плавки
+bra;бюстгальтер
+apron;фартук
+overalls;комбинезон
+earrings;серьги
+necklace;ожерелье
+bracelet;браслет
+ring;кольцо
+watch;наручные часы
+glasses;очки
+sunglasses;солнцезащитные очки
+jewelry;украшения
+perfume;духи
+wear;носить
+put on;надевать
+take off;снимать
+try on;примерять
+fit;подходить по размеру
+tight;тесный
+loose;свободный
+long;длинный
+short;короткий
+clean;чистый
+dirty;грязный
+wet;мокрый
+dry;сухой
+warm;тёплый
+cold;холодный
+fashionable;модный
+elegant;элегантный
+casual;повседневный
+jumper;джемпер
+nightgown;ночная рубашка
+stockings;чулки
+sweatpants;спортивные штаны
+flip-flops;шлёпанцы
+bathrobe;халат
+handkerchief;носовой платок

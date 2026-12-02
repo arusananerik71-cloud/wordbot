@@ -8,21 +8,16 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-/** Создаёт вопросы: правильный перевод плюс три случайных неверных варианта. */
+/**
+ * Создаёт вопросы: правильный перевод плюс три случайных неверных варианта.
+ * Неверные варианты берутся из списка, который передаёт вызывающий код (обычно это слова той же темы).
+ */
 public class QuestionFactory {
     private static final int OPTIONS = 4;
 
-    private final List<Word> pool;
     private final Random random = new Random();
 
-    public QuestionFactory(List<Word> pool) { this.pool = pool; }
-
-    /** Вопрос, где неверные варианты берутся из общего списка слов фабрики. */
-    public Question create(Word word) {
-        return create(word, pool);
-    }
-
-    /** Вопрос, где неверные варианты берутся только из переданного списка слов. */
+    /** Вопрос по слову; неверные варианты берутся только из distractors. */
     public Question create(Word word, List<Word> distractors) {
         List<String> options = new ArrayList<>();
         options.add(word.getTranslation());
@@ -34,11 +29,6 @@ public class QuestionFactory {
         }
         Collections.shuffle(options, random);
         return new Question(word, options, options.indexOf(word.getTranslation()));
-    }
-
-    /** Вопросы по всем словам в случайном порядке. */
-    public List<Question> createAll(List<Word> words) {
-        return createAll(words, pool);
     }
 
     /** Вопросы по всем словам в случайном порядке; неверные варианты берутся из distractors. */

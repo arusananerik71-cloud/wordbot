@@ -8,19 +8,20 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-/** Создаёт вопросы: правильный перевод плюс три случайных неверных варианта. */
+/**
+ * Создаёт вопросы: правильный перевод плюс три случайных неверных варианта.
+ * Неверные варианты берутся из списка, который передаёт вызывающий код (обычно это слова той же темы).
+ */
 public class QuestionFactory {
     private static final int OPTIONS = 4;
 
-    private final List<Word> pool;
     private final Random random = new Random();
 
-    public QuestionFactory(List<Word> pool) { this.pool = pool; }
-
-    public Question create(Word word) {
+    /** Вопрос по слову; неверные варианты берутся только из distractors. */
+    public Question create(Word word, List<Word> distractors) {
         List<String> options = new ArrayList<>();
         options.add(word.getTranslation());
-        List<Word> candidates = new ArrayList<>(pool);
+        List<Word> candidates = new ArrayList<>(distractors);
         Collections.shuffle(candidates, random);
         for (Word w : candidates) {
             if (options.size() == OPTIONS) break;
@@ -30,12 +31,12 @@ public class QuestionFactory {
         return new Question(word, options, options.indexOf(word.getTranslation()));
     }
 
-    /** Вопросы по всем словам в случайном порядке. */
-    public List<Question> createAll(List<Word> words) {
+    /** Вопросы по всем словам в случайном порядке; неверные варианты берутся из distractors. */
+    public List<Question> createAll(List<Word> words, List<Word> distractors) {
         List<Word> shuffled = new ArrayList<>(words);
         Collections.shuffle(shuffled, random);
         List<Question> result = new ArrayList<>();
-        for (Word w : shuffled) result.add(create(w));
+        for (Word w : shuffled) result.add(create(w, distractors));
         return result;
     }
 }

@@ -183,3 +183,104 @@ fan;вентилятор
 broom;метла
 bucket;ведро
 sink;раковина
+#Приветствия и знакомство|🤝
+hello;здравствуйте
+hi;привет
+goodbye;до свидания
+bye;пока
+good morning;доброе утро
+good afternoon;добрый день
+good evening;добрый вечер
+good night;спокойной ночи
+please;пожалуйста
+thank you;спасибо
+thanks;благодарю
+sorry;извините
+excuse me;простите
+welcome;добро пожаловать
+yes;да
+no;нет
+maybe;возможно
+how are you;как дела
+fine;отлично
+nice to meet you;приятно познакомиться
+see you;увидимся
+see you later;увидимся позже
+see you soon;до скорой встречи
+take care;береги себя
+good luck;удачи
+congratulations;поздравляю
+cheers;за здоровье
+pardon;что вы сказали
+of course;конечно
+my name is;меня зовут
+what is your name;как вас зовут
+where are you from;откуда вы
+how old are you;сколько вам лет
+introduce;представлять
+meet;встречать
+acquaintance;знакомый
+speak;говорить
+language;язык
+English;английский
+Russian;русский
+understand;понимать
+repeat;повторять
+slowly;медленно
+again;снова
+help;помощь
+wait;подождать
+have a nice day;хорошего дня
+best wishes;наилучшие пожелания
+happy birthday;с днём рождения
+happy new year;с новым годом
+merry Christmas;весёлого Рождества
+bless you;будьте здоровы
+never mind;ничего страшного
+no problem;без проблем
+you are welcome;не за что
+I agree;я согласен
+I do not know;я не знаю
+I think;я думаю
+I am glad;я рад
+my pleasure;с удовольствием
+Mister;господин
+Mrs;госпожа
+Miss;мисс
+sir;сэр
+country;страна
+nationality;национальность
+foreigner;иностранец
+address;адрес
+email;электронная почта
+phone number;номер телефона
+how much;сколько
+what;что
+who;кто
+where;где
+when;когда
+why;почему
+how;как
+which;который
+whose;чей
+here;здесь
+there;там
+now;сейчас
+today;сегодня
+tomorrow;завтра
+yesterday;вчера
+politely;вежливо
+loudly;громко
+quietly;тихо
+smile;улыбка
+handshake;рукопожатие
+introduction;знакомство
+greeting;приветствие
+farewell;прощание
+invite;приглашать
+visit;навещать
+nice;приятный
+pleasure;удовольствие
+sure;уверенный
+right;верно
+wrong;неверно

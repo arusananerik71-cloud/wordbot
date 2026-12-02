@@ -385,3 +385,104 @@ sweatpants;спортивные штаны
 flip-flops;шлёпанцы
 bathrobe;халат
 handkerchief;носовой платок
+#Тело и здоровье|🩺
+body;тело
+head;голова
+face;лицо
+hair;волосы
+forehead;лоб
+eye;глаз
+eyebrow;бровь
+eyelash;ресница
+ear;ухо
+nose;нос
+mouth;рот
+lip;губа
+tooth;зуб
+tongue;язык (орган)
+cheek;щека
+chin;подбородок
+neck;шея
+throat;горло
+shoulder;плечо
+arm;рука
+elbow;локоть
+wrist;запястье
+hand;кисть
+finger;палец руки
+thumb;большой палец
+nail;ноготь
+chest;грудь
+back;спина
+stomach;живот
+waist;талия
+hip;бедро
+leg;нога
+knee;колено
+ankle;лодыжка
+foot;ступня
+toe;палец ноги
+heel;пятка
+skin;кожа
+bone;кость
+muscle;мышца
+heart;сердце
+lung;лёгкое
+brain;мозг
+blood;кровь
+health;здоровье
+healthy;здоровый
+ill;больной
+sick;нездоровый
+pain;боль
+headache;головная боль
+toothache;зубная боль
+fever;температура
+cough;кашель
+common cold;простуда
+flu;грипп
+allergy;аллергия
+injury;травма
+wound;рана
+bruise;синяк
+cut;порез
+burn;ожог
+broken;сломанный
+hospital;больница
+clinic;поликлиника
+pharmacy;аптека
+ambulance;скорая помощь
+dentist;стоматолог
+surgeon;хирург
+patient;пациент
+medicine;лекарство
+pill;таблетка
+syrup;сироп
+injection;укол
+vaccine;прививка
+bandage;бинт
+thermometer;градусник
+prescription;рецепт врача
+symptom;симптом
+treatment;лечение
+recover;выздоравливать
+sneeze;чихать
+breathe;дышать
+sleep;спать
+rest;отдыхать
+tired;усталый
+weak;слабый
+strong;сильный
+dizzy;с головокружением
+nausea;тошнота
+diet;диета
+exercise;упражнение
+eyelid;веко
+beard;борода
+mustache;усы
+shin;голень
+palm;ладонь
+fist;кулак
+rib;ребро
+spine;позвоночник
+stomachache;боль в животе

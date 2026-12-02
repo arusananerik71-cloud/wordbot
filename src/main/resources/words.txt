@@ -1,6 +1,6 @@
 # Формат: строка "#Название|эмодзи" начинает тему, дальше строки "english;перевод".
 # Слова каждой темы автоматически делятся на блоки по 20.
-#Еда|🍎
+#Еда и напитки|🍎
 apple;яблоко
 bread;хлеб
 water;вода
@@ -61,6 +61,46 @@ oil;растительное масло
 yogurt;йогурт
 jam;варенье
 dessert;десерт
+watermelon;арбуз
+melon;дыня
+pineapple;ананас
+plum;слива
+apricot;абрикос
+raspberry;малина
+blueberry;черника
+cabbage;капуста
+spinach;шпинат
+pumpkin;тыква
+beet;свёкла
+lettuce;листовой салат
+peas;горох
+lamb;баранина
+turkey;индейка
+bacon;бекон
+ham;ветчина
+shrimp;креветка
+crab;краб
+salmon;лосось
+tuna;тунец
+cream;сливки
+sour cream;сметана
+cottage cheese;творог
+omelette;омлет
+pancake;блин
+porridge;каша
+oatmeal;овсянка
+cereal;хлопья
+candy;конфета
+vinegar;уксус
+sauce;соус
+ketchup;кетчуп
+mustard;горчица
+vodka;водка
+lemonade;лимонад
+milkshake;молочный коктейль
+bun;булочка
+dumpling;пельмень
+snack;закуска
 #Семья и люди|👨‍👩‍👧
 mother;мать
 father;отец
@@ -122,6 +162,46 @@ polite;вежливый
 rude;грубый
 happy;счастливый
 sad;грустный
+grandparents;дедушка и бабушка
+grandson;внук
+granddaughter;внучка
+stepfather;отчим
+stepmother;мачеха
+brother-in-law;шурин
+sister-in-law;невестка
+father-in-law;тесть
+mother-in-law;тёща
+fiance;жених
+fiancee;невеста
+bride;новобрачная
+groom;новобрачный
+widow;вдова
+widower;вдовец
+orphan;сирота
+adult;взрослый
+teenager;подросток
+elderly;пожилой
+infant;младенец
+boyfriend;парень
+girlfriend;девушка
+partner;партнёр
+ancestor;предок
+generation;поколение
+relationship;отношения
+divorce;развод
+engaged;помолвленный
+married;женатый
+single;неженатый
+person;человек
+people;люди
+gentleman;джентльмен
+lady;леди
+crowd;толпа
+member;член семьи
+sibling;брат или сестра
+godfather;крёстный отец
+adopt;усыновлять
+raise;воспитывать
 #Дом и мебель|🏠
 house;дом
 flat;квартира
@@ -183,6 +263,46 @@ fan;вентилятор
 broom;метла
 bucket;ведро
 sink;раковина
+armchair;кресло
+bookcase;книжный шкаф
+bench;скамейка
+bunk bed;двухъярусная кровать
+cabinet;тумбочка
+chest of drawers;комод
+coffee table;журнальный столик
+cushion;диванная подушка
+desk;письменный стол
+drawer;ящик
+dresser;туалетный столик
+furniture;мебель
+hanger;вешалка
+mattress;матрас
+radiator;батарея
+rug;коврик
+sheet;простыня
+stool;табурет
+switch;выключатель
+socket;розетка
+attic;чердак
+basement;подвал
+yard;двор
+fence;забор
+gate;ворота
+chimney;дымоход
+elevator;лифт
+corridor;коридор
+ceiling lamp;люстра
+candle;свеча
+doorbell;дверной звонок
+doorknob;дверная ручка
+mop;швабра
+dustpan;совок
+iron;утюг
+laundry;бельё
+trash can;мусорное ведро
+bathtub;ванна
+faucet;кран
+bulb;лампочка
 #Приветствия и знакомство|🤝
 hello;здравствуйте
 hi;привет

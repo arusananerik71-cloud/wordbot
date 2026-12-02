@@ -688,3 +688,104 @@ second-hand;подержанный
 loyalty card;карта лояльности
 tip;чаевые
 gift card;подарочная карта
+#Время, дни недели и месяцы|⏰
+time;время
+second;секунда
+minute;минута
+hour;час
+day;день
+week;неделя
+weekend;выходные
+month;месяц
+year;год
+decade;десятилетие
+century;век
+morning;утро
+noon;полдень
+afternoon;вторая половина дня
+evening;вечер
+night;ночь
+midnight;полночь
+dawn;рассвет
+sunset;закат
+early;рано
+soon;скоро
+later;позже
+before;до
+after;после
+during;во время
+always;всегда
+usually;обычно
+often;часто
+sometimes;иногда
+rarely;редко
+never;никогда
+once;однажды
+twice;дважды
+daily;ежедневный
+weekly;еженедельный
+monthly;ежемесячный
+yearly;ежегодный
+Monday;понедельник
+Tuesday;вторник
+Wednesday;среда
+Thursday;четверг
+Friday;пятница
+Saturday;суббота
+Sunday;воскресенье
+January;январь
+February;февраль
+March;март
+April;апрель
+May;май
+June;июнь
+July;июль
+August;август
+September;сентябрь
+October;октябрь
+November;ноябрь
+December;декабрь
+spring;весна
+summer;лето
+autumn;осень
+winter;зима
+season;время года
+date;дата
+calendar;календарь
+schedule;расписание
+clock face;циферблат
+alarm clock;будильник
+past;прошлое
+present;настоящее
+future;будущее
+holiday;праздник
+vacation;отпуск
+anniversary;годовщина
+Christmas;Рождество
+New Year;Новый год
+Easter;Пасха
+deadline;крайний срок
+appointment;назначенная встреча
+delay;задержка
+period;период
+moment;момент
+instant;миг
+forever;навсегда
+meanwhile;тем временем
+already;уже
+yet;ещё
+still;всё ещё
+since;с тех пор
+until;до тех пор
+tonight;сегодня вечером
+last;прошлый
+next;следующий
+every;каждый
+o'clock;ровно (о времени)
+lunchtime;обеденное время
+bedtime;время ложиться спать
+sunrise;восход
+fortnight;две недели
+leap year;високосный год
+weekday;будний день
+timer;таймер

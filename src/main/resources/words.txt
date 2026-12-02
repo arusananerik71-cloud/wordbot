@@ -486,3 +486,104 @@ fist;кулак
 rib;ребро
 spine;позвоночник
 stomachache;боль в животе
+#Город и транспорт|🚌
+city;город
+town;городок
+village;деревня
+street;улица
+road;дорога
+avenue;проспект
+square;площадь
+bridge;мост
+tunnel;туннель
+crossroads;перекрёсток
+corner;угол улицы
+sidewalk;тротуар
+crosswalk;пешеходный переход
+traffic light;светофор
+traffic;движение
+traffic jam;пробка
+park;парк
+fountain;фонтан
+monument;памятник
+museum;музей
+theater;театр
+cinema;кинотеатр
+library;библиотека
+church;церковь
+mosque;мечеть
+castle;крепость
+tower;башня
+skyscraper;небоскрёб
+building;здание
+office;офис
+bank;банк
+post office;почта
+police station;полицейский участок
+fire station;пожарная часть
+embassy;посольство
+bus;автобус
+tram;трамвай
+trolleybus;троллейбус
+subway;метро
+train;поезд
+taxi;такси
+car;машина
+truck;грузовик
+van;фургон
+motorcycle;мотоцикл
+bicycle;велосипед
+scooter;самокат
+ship;корабль
+boat;лодка
+ferry;паром
+plane;самолёт
+helicopter;вертолёт
+station;вокзал
+bus stop;автобусная остановка
+airport;аэропорт
+port;порт
+platform;платформа
+ticket;билет
+passenger;пассажир
+conductor;кондуктор
+pilot;лётчик
+engine;двигатель
+wheel;колесо
+tire;шина
+fuel;топливо
+gas station;заправка
+parking;парковка
+speed;скорость
+brake;тормоз
+seat belt;ремень безопасности
+license;водительские права
+map;карта
+direction;направление
+left;налево
+straight;прямо
+turn;поворачивать
+cross;пересекать
+drive;водить
+ride;ехать верхом
+walk;ходить пешком
+stop;останавливаться
+arrive;прибывать
+depart;отправляться
+late;поздний
+fast;быстрый
+slow;медленный
+far;далёкий
+near;близкий
+downtown;центр города
+suburb;пригород
+traffic sign;дорожный знак
+pedestrian;пешеход
+roundabout;круговое движение
+highway;шоссе
+lane;полоса движения
+stadium;стадион
+zoo;зоопарк
+restaurant;ресторан
+cafe;кафе
+district;район

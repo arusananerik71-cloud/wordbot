@@ -1092,3 +1092,104 @@ solve;решать
 bell;звонок
 classmate;одноклассник
 recess;перемена
+#Путешествия|✈️
+travel;путешествие
+trip;поездка
+journey;путь
+tour;экскурсия
+tourist;турист
+guide;гид
+traveler;путешественник
+abroad;за границей
+destination;пункт назначения
+route;маршрут
+passport;паспорт
+visa;виза
+border;граница
+customs;таможня
+luggage;багаж
+suitcase;чемодан
+baggage;ручная кладь
+rucksack;туристический рюкзак
+tent;палатка
+sleeping bag;спальный мешок
+camp;лагерь
+hotel;гостиница
+hostel;хостел
+motel;мотель
+reception;ресепшен
+reservation;бронирование
+booking;заказ номера
+single room;одноместный номер
+double room;двухместный номер
+key card;ключ-карта
+check-in;регистрация
+check-out;выселение
+departure;вылет
+arrival;прилёт
+flight;рейс
+boarding gate;выход на посадку
+boarding;посадка на рейс
+boarding pass;посадочный талон
+seat;место
+window seat;место у окна
+aisle;проход
+cabin;каюта
+deck;палуба
+crew;экипаж
+captain;капитан
+steward;бортпроводник
+runway;взлётная полоса
+take-off;взлёт
+landing;приземление
+timetable;график движения
+one-way;в одну сторону
+return ticket;обратный билет
+round trip;туда и обратно
+fare;стоимость проезда
+insurance;страховка
+currency;валюта
+exchange office;обменный пункт
+sightseeing;осмотр достопримечательностей
+attraction;достопримечательность
+postcard;открытка
+camera;фотоаппарат
+photo;фотография
+view;вид
+landscape;пейзаж
+coast;побережье
+resort;курорт
+spa;санаторий
+cruise;круиз
+excursion;поход
+hiking;пеший туризм
+climbing;восхождение
+adventure;приключение
+explore;исследовать
+discover;открывать
+stay;останавливаться на ночь
+book;бронировать
+reserve;резервировать
+prepare;готовиться
+unpack;распаковывать
+lost;потерянный
+found;найденный
+lost and found;бюро находок
+emergency;чрезвычайная ситуация
+safe;безопасный
+dangerous;опасный
+crowded;многолюдный
+calm;спокойный
+local;местный
+foreign;иностранный
+native;родной
+famous;знаменитый
+popular;популярный
+sunscreen;солнцезащитный крем
+guidebook;путеводитель
+lighthouse;маяк
+harbor;гавань
+passport control;паспортный контроль
+jet lag;смена часовых поясов
+shuttle;трансфер
+voyage;морское путешествие

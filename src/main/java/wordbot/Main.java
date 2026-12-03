@@ -4,6 +4,7 @@ import org.telegram.telegrambots.meta.TelegramBotsApi;
 import org.telegram.telegrambots.updatesreceivers.DefaultBotSession;
 import wordbot.bot.BotController;
 import wordbot.bot.WordBot;
+import wordbot.repository.FileUserRepository;
 import wordbot.repository.UserRepository;
 import wordbot.repository.WordRepository;
 import wordbot.service.QuizService;
@@ -22,7 +23,7 @@ public class Main {
         }
 
         WordRepository words = new WordRepository("/words.txt");
-        UserRepository users = new UserRepository(Path.of("progress.properties"));
+        UserRepository users = new FileUserRepository(Path.of("progress.properties"));
         BotController controller = new BotController(words, users, new QuizService(words));
 
         TelegramBotsApi api = new TelegramBotsApi(DefaultBotSession.class);

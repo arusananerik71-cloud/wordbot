@@ -39,7 +39,7 @@ public class BotController {
             quizzes.cancel(userId);
             screen = menu(user, "Что-то пошло не так, вернёмся в меню.\n\n");
         }
-        users.save();
+        users.save(userId);
         return screen;
     }
 

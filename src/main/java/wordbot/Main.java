@@ -4,12 +4,12 @@ import org.telegram.telegrambots.meta.TelegramBotsApi;
 import org.telegram.telegrambots.updatesreceivers.DefaultBotSession;
 import wordbot.bot.BotController;
 import wordbot.bot.WordBot;
-import wordbot.repository.FileUserRepository;
+import wordbot.repository.Database;
+import wordbot.repository.DatabaseSeeder;
+import wordbot.repository.PostgresUserRepository;
 import wordbot.repository.UserRepository;
 import wordbot.repository.WordRepository;
 import wordbot.service.QuizService;
-
-import java.nio.file.Path;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -22,8 +22,15 @@ public class Main {
             return;
         }
 
-        WordRepository words = new WordRepository("/words.txt");
-        UserRepository users = new FileUserRepository(Path.of("progress.properties"));
+        // База данных: таблицы создаются сами, слова при первом запуске загружаются из words.txt
+        Database db = new Database();
+        db.initSchema();
+        if (DatabaseSeeder.seedIfEmpty(db, WordRepository.parseFile("/words.txt"))) {
+            System.out.println("Слова из words.txt загружены в базу данных");
+        }
+
+        WordRepository words = WordRepository.fromDatabase(db);
+        UserRepository users = new PostgresUserRepository(db);
         BotController controller = new BotController(words, users, new QuizService(words));
 
         TelegramBotsApi api = new TelegramBotsApi(DefaultBotSession.class);

@@ -2,7 +2,6 @@ package wordbot.model;
 
 import java.util.List;
 
-/** Вопрос теста: слово и варианты перевода. */
 public class Question {
     private final Word word;
     private final List<String> options;

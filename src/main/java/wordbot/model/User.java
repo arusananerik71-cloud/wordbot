@@ -6,7 +6,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Пользователь бота и его личный прогресс. */
 public class User {
     private static final int MAX_HISTORY = 20;
 
@@ -22,7 +21,6 @@ public class User {
         return passedBlocks.getOrDefault(topic.getName(), 0);
     }
 
-    /** Сколько блоков темы открыто: пройденные + следующий. */
     public int getOpenedBlocks(Topic topic) {
         return Math.min(getPassedBlocks(topic) + 1, topic.getBlockCount());
     }
@@ -35,14 +33,11 @@ public class User {
         return getPassedBlocks(topic) >= topic.getBlockCount();
     }
 
-    /** Засчитывает тест блока. Открывает следующий блок. */
     public boolean passBlock(Topic topic, int blockNumber) {
         if (isTopicCompleted(topic) || blockNumber != getOpenedBlocks(topic)) return false;
         passedBlocks.merge(topic.getName(), 1, Integer::sum);
         return true;
     }
-
-    /** Для демонстрации: открывает все блоки во всех темах. */
     public void unlockAll(List<Topic> topics) {
         for (Topic t : topics) {
             passedBlocks.put(t.getName(), Math.max(getPassedBlocks(t), t.getBlockCount() - 1));

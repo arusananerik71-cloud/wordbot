@@ -1,6 +1,5 @@
 package wordbot.model;
 
-/** Слово на иностранном языке и его перевод. */
 public class Word {
     private final String foreign;
     private final String translation;

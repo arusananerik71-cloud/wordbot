@@ -2,6 +2,7 @@ package wordbot;
 
 import wordbot.bot.BotController;
 import wordbot.bot.Screen;
+import wordbot.repository.FileUserRepository;
 import wordbot.repository.UserRepository;
 import wordbot.repository.WordRepository;
 import wordbot.service.QuizService;
@@ -18,7 +19,7 @@ import java.util.Scanner;
 public class ConsoleDemo {
     public static void main(String[] args) {
         WordRepository words = new WordRepository("/words.txt");
-        UserRepository users = new UserRepository(Path.of("progress-console.properties"));
+        UserRepository users = new FileUserRepository(Path.of("progress-console.properties"));
         BotController controller = new BotController(words, users, new QuizService(words));
 
         Scanner in = new Scanner(System.in);

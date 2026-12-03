@@ -4,13 +4,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Тема: название и слова, разбитые на блоки. */
 public class Topic {
     private final String name;
     private final String emoji;
     private final List<Block> blocks = new ArrayList<>();
 
-    /** Принимает все слова темы и сам делит их на блоки по Block.SIZE. */
     public Topic(String name, String emoji, List<Word> allWords) {
         this.name = name;
         this.emoji = emoji;

@@ -3,7 +3,6 @@ package wordbot.bot;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Экран бота: текст (HTML) и ряды кнопок. Не зависит от Telegram. */
 public class Screen {
     public static class Button {
         private final String label;

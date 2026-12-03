@@ -13,7 +13,6 @@ import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Связывает Telegram с BotController: принимает сообщения и нажатия кнопок, показывает экраны. */
 public class WordBot extends TelegramLongPollingBot {
     private final String username;
     private final BotController controller;

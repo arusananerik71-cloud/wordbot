@@ -2,7 +2,6 @@ package wordbot.model;
 
 import java.time.Instant;
 
-/** Результат пройденного теста (для статистики). */
 public class TestResult {
     private final String label;
     private final int correct;

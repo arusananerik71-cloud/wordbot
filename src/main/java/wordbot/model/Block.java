@@ -3,7 +3,6 @@ package wordbot.model;
 import java.util.Collections;
 import java.util.List;
 
-/** Блок из 20 слов (последний блок темы может быть короче). */
 public class Block {
     public static final int SIZE = 20;
 

@@ -16,10 +16,6 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-/**
- * Вся логика бота: получает нажатие кнопки или команду, возвращает экран.
- * Telegram здесь не используется, поэтому логику можно запускать и в консоли.
- */
 public class BotController {
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("dd.MM HH:mm")
             .withZone(ZoneId.systemDefault());
@@ -85,8 +81,6 @@ public class BotController {
                 return menu(user, "Выберите действие кнопкой.\n\n");
         }
     }
-
-    // ---------- Меню и темы ----------
 
     private Screen menu(User user, String intro) {
         return new Screen(intro + "<b>Главное меню</b>")

@@ -2,24 +2,28 @@ package wordbot;
 
 import wordbot.bot.BotController;
 import wordbot.bot.Screen;
-import wordbot.repository.FileUserRepository;
+import wordbot.repository.Database;
+import wordbot.repository.DatabaseSeeder;
+import wordbot.repository.PostgresUserRepository;
+import wordbot.repository.PostgresWordRepository;
 import wordbot.repository.UserRepository;
 import wordbot.repository.WordRepository;
 import wordbot.service.QuizService;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Запуск без Telegram: тот же бот в консоли. Удобно для показа, если нет интернета или токена.
- * Вводите номер кнопки; команды /start, /menu, /demo, /reset, /stats; q — выход.
- */
 public class ConsoleDemo {
     public static void main(String[] args) {
-        WordRepository words = new WordRepository("/words.txt");
-        UserRepository users = new FileUserRepository(Path.of("progress-console.properties"));
+        Database db = new Database();
+        db.initSchema();
+        if (DatabaseSeeder.seedIfEmpty(db)) {
+            System.out.println("Словарь загружен в базу данных PostgreSQL");
+        }
+
+        WordRepository words = new PostgresWordRepository(db);
+        UserRepository users = new PostgresUserRepository(db);
         BotController controller = new BotController(words, users, new QuizService(words));
 
         Scanner in = new Scanner(System.in);

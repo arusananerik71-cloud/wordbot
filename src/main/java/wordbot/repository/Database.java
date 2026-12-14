@@ -7,11 +7,10 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 
-/**
- * Подключение к PostgreSQL. Адрес, имя и пароль берутся из переменных окружения
- * DB_URL, DB_USER, DB_PASSWORD; если их нет, используются значения для локальной базы wordbot.
- */
 public class Database {
     private final String url;
     private final String user;
@@ -24,38 +23,89 @@ public class Database {
     }
 
     public Database(String url, String user, String password) {
+        if (url == null || url.isBlank() || user == null || user.isBlank()) {
+            throw new IllegalArgumentException();
+        }
         this.url = url;
         this.user = user;
-        this.password = password;
+        this.password = Objects.requireNonNull(password);
     }
 
-    /** Новое соединение. Закрывать нужно вызывающему коду (try-with-resources). */
     public Connection connect() throws SQLException {
         return DriverManager.getConnection(url, user, password);
     }
 
-    /** Создаёт таблицы из schema.sql, если их ещё нет. */
     public void initSchema() {
-        try (InputStream in = Database.class.getResourceAsStream("/schema.sql")) {
-            if (in == null) throw new IllegalStateException("Не найден файл schema.sql");
-            String sql = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-            try (Connection c = connect(); Statement st = c.createStatement()) {
-                for (String command : sql.split(";")) {
-                    String text = withoutComments(command);
-                    if (!text.isBlank()) st.execute(text);
-                }
+        executeSqlResource("/schema.sql");
+    }
+
+    public void executeSqlResource(String resourcePath) {
+        Objects.requireNonNull(resourcePath);
+        String sql;
+        try (InputStream in = Database.class.getResourceAsStream(resourcePath)) {
+            if (in == null) {
+                throw new IllegalStateException("Не найден файл " + resourcePath);
             }
-        } catch (IOException | SQLException e) {
-            throw new IllegalStateException("Не удалось создать таблицы: " + e.getMessage(), e);
+            sql = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new IllegalStateException("Ошибка чтения " + resourcePath, e);
+        }
+
+        List<String> statements = splitSqlStatements(sql);
+        try (Connection c = connect()) {
+            c.setAutoCommit(false);
+            try (Statement st = c.createStatement()) {
+                for (String stmt : statements) {
+                    st.execute(stmt);
+                }
+                c.commit();
+            } catch (SQLException e) {
+                c.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("Ошибка SQL (" + resourcePath + "): " + e.getMessage(), e);
         }
     }
 
-    private static String withoutComments(String command) {
-        StringBuilder sb = new StringBuilder();
-        for (String line : command.split("\n")) {
-            if (!line.trim().startsWith("--")) sb.append(line).append('\n');
+    private static List<String> splitSqlStatements(String sql) {
+        List<String> result = new ArrayList<>();
+        StringBuilder current = new StringBuilder();
+        boolean inQuote = false;
+        int len = sql.length();
+
+        for (int i = 0; i < len; i++) {
+            char c = sql.charAt(i);
+            if (!inQuote) {
+                if (c == '-' && i + 1 < len && sql.charAt(i + 1) == '-') {
+                    while (i < len && sql.charAt(i) != '\n') i++;
+                    continue;
+                }
+                if (c == '\'') {
+                    inQuote = true;
+                    current.append(c);
+                } else if (c == ';') {
+                    String text = current.toString().trim();
+                    if (!text.isEmpty()) result.add(text);
+                    current.setLength(0);
+                } else {
+                    current.append(c);
+                }
+            } else {
+                current.append(c);
+                if (c == '\'') {
+                    if (i + 1 < len && sql.charAt(i + 1) == '\'') {
+                        current.append('\'');
+                        i++;
+                    } else {
+                        inQuote = false;
+                    }
+                }
+            }
         }
-        return sb.toString().trim();
+        String tail = current.toString().trim();
+        if (!tail.isEmpty()) result.add(tail);
+        return result;
     }
 
     private static String env(String name, String fallback) {

@@ -12,25 +12,25 @@ import java.nio.file.Path;
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Properties;
 
-/** Хранит пользователей и сохраняет их прогресс в файл (запасной вариант без базы данных). */
 public class FileUserRepository implements UserRepository {
     private final Map<Long, User> users = new HashMap<>();
     private final Path file;
 
     public FileUserRepository(Path file) {
-        this.file = file;
+        this.file = Objects.requireNonNull(file);
         load();
     }
 
     @Override
-    public User get(long id) {
+    public synchronized User get(long id) {
         return users.computeIfAbsent(id, User::new);
     }
 
     @Override
-    public void reset(long id) {
+    public synchronized void reset(long id) {
         users.put(id, new User(id));
     }
 
@@ -80,7 +80,7 @@ public class FileUserRepository implements UserRepository {
             if (sb.length() > 0) p.setProperty(u.getId() + ".history", sb.toString());
         }
         try (Writer w = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
-            p.store(w, "Прогресс пользователей");
+            p.store(w, null);
         } catch (IOException e) {
             System.err.println("Не удалось сохранить прогресс: " + e.getMessage());
         }

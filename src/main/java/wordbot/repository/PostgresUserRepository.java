@@ -10,17 +10,14 @@ import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
-/**
- * Хранит пользователей в PostgreSQL. Пользователь читается из базы при первом обращении,
- * дальше живёт в памяти, а после каждого действия сохраняется обратно (метод save).
- */
 public class PostgresUserRepository implements UserRepository {
     private final Database db;
     private final Map<Long, User> users = new HashMap<>();
 
     public PostgresUserRepository(Database db) {
-        this.db = db;
+        this.db = Objects.requireNonNull(db);
     }
 
     @Override
@@ -61,12 +58,11 @@ public class PostgresUserRepository implements UserRepository {
                 }
             }
         } catch (SQLException e) {
-            throw new IllegalStateException("Не удалось прочитать пользователя из базы: " + e.getMessage(), e);
+            throw new IllegalStateException("Ошибка чтения пользователя из БД: " + e.getMessage(), e);
         }
         return user;
     }
 
-    /** Записывает прогресс и историю пользователя одной транзакцией: либо всё, либо ничего. */
     @Override
     public synchronized void save(long userId) {
         User user = get(userId);
@@ -117,7 +113,7 @@ public class PostgresUserRepository implements UserRepository {
                 throw e;
             }
         } catch (SQLException e) {
-            throw new IllegalStateException("Не удалось сохранить пользователя в базу: " + e.getMessage(), e);
+            throw new IllegalStateException("Ошибка сохранения пользователя в БД: " + e.getMessage(), e);
         }
     }
 }

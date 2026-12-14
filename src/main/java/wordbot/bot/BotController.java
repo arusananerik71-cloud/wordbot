@@ -6,8 +6,8 @@ import wordbot.model.TestResult;
 import wordbot.model.Topic;
 import wordbot.model.User;
 import wordbot.model.Word;
-import wordbot.quiz.BlockQuiz;
 import wordbot.quiz.Quiz;
+import wordbot.quiz.QuizOutcome;
 import wordbot.repository.UserRepository;
 import wordbot.repository.WordRepository;
 import wordbot.service.QuizService;
@@ -15,6 +15,7 @@ import wordbot.service.QuizService;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Objects;
 
 public class BotController {
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("dd.MM HH:mm")
@@ -25,9 +26,9 @@ public class BotController {
     private final QuizService quizzes;
 
     public BotController(WordRepository words, UserRepository users, QuizService quizzes) {
-        this.words = words;
-        this.users = users;
-        this.quizzes = quizzes;
+        this.words = Objects.requireNonNull(words);
+        this.users = Objects.requireNonNull(users);
+        this.quizzes = Objects.requireNonNull(quizzes);
     }
 
     public synchronized Screen handle(long userId, String input) {
@@ -96,7 +97,7 @@ public class BotController {
         for (int i = 0; i < list.size(); i++) {
             Topic t = list.get(i);
             String mark = user.isTopicCompleted(t) ? " ✅" : "";
-            s.row(t.getTitle() + " (" + user.getOpenedWords(t) + "/" + t.getWordCount() + ")" + mark, "t:" + i);
+            s.row(t.getName() + " (" + user.getOpenedWords(t) + "/" + t.getWordCount() + ")" + mark, "t:" + i);
         }
         return s.row("⬅ В меню", "menu");
     }
@@ -105,7 +106,7 @@ public class BotController {
         Topic t = words.getTopic(idx);
         int opened = user.getOpenedBlocks(t);
         StringBuilder text = new StringBuilder(intro);
-        text.append("<b>").append(t.getTitle()).append("</b>\n")
+        text.append("<b>").append(esc(t.getName())).append("</b>\n")
             .append("Открыто слов: ").append(user.getOpenedWords(t)).append(" из ").append(t.getWordCount()).append('\n')
             .append("Блоков с пройденным тестом: ").append(user.getPassedBlocks(t)).append(" из ").append(t.getBlockCount());
         Screen s = new Screen(text.toString());
@@ -126,8 +127,10 @@ public class BotController {
 
     private Screen learn(User user, int idx, int k) {
         Topic t = words.getTopic(idx);
-        if (k < 1 || k > user.getOpenedBlocks(t)) return topicScreen(user, idx, "🔒 Этот блок ещё закрыт.\n\n");
-        StringBuilder sb = new StringBuilder("<b>" + esc(t.getTitle()) + ", блок " + k + "</b>\n\n");
+        if (k < 1 || k > user.getOpenedBlocks(t)) {
+            return topicScreen(user, idx, "🔒 Этот блок ещё закрыт.\n\n");
+        }
+        StringBuilder sb = new StringBuilder("<b>" + esc(t.getName()) + ", блок " + k + "</b>\n\n");
         int n = 1;
         for (Word w : t.getBlock(k).getWords()) {
             sb.append(n++).append(". <b>").append(esc(w.getForeign())).append("</b> — ").append(esc(w.getTranslation())).append('\n');
@@ -138,8 +141,6 @@ public class BotController {
         }
         return s.row("⬅ К теме", "t:" + idx);
     }
-
-    // ---------- Тесты ----------
 
     private Screen startBlockQuiz(User user, int idx) {
         Topic t = words.getTopic(idx);
@@ -178,7 +179,7 @@ public class BotController {
     private Screen answer(User user, int number, int option) {
         Quiz quiz = quizzes.getActive(user.getId());
         if (quiz == null) return menu(user, "Этот тест уже завершён.\n\n");
-        if (number != quiz.getNumber()) return questionScreen(quiz, ""); // устаревшая кнопка
+        if (number != quiz.getNumber()) return questionScreen(quiz, "");
 
         Question q = quiz.getCurrentQuestion();
         boolean ok = quiz.answer(option);
@@ -186,49 +187,23 @@ public class BotController {
                 : "❌ Неверно: <b>" + esc(q.getWord().getForeign()) + "</b> — " + esc(q.getCorrectAnswer()) + "\n\n";
 
         if (!ok && quiz.isStrict()) {
-            BlockQuiz bq = (BlockQuiz) quiz;
             quizzes.finish(user, quiz);
-            int idx = words.indexOf(bq.getTopic());
-            return new Screen(feedback + "Тест блока нужно пройти без ошибок. Он начнётся заново, вопросы перемешаются.\n"
-                    + "Можно ещё раз посмотреть слова.")
-                    .row("📖 Посмотреть слова", "learn:" + idx + ":" + bq.getBlockNumber())
-                    .row("🔄 Начать заново", "quiz:" + idx);
+            return toScreen(quiz.buildFailureOutcome(feedback));
         }
-        if (quiz.isFinished()) return result(user, quiz, feedback);
+        if (quiz.isFinished()) {
+            quizzes.finish(user, quiz);
+            return toScreen(quiz.buildCompletionOutcome(user, feedback));
+        }
         return questionScreen(quiz, feedback);
     }
 
-    private Screen result(User user, Quiz quiz, String feedback) {
-        int percent = quiz.getCorrectCount() * 100 / quiz.getSize();
-        StringBuilder sb = new StringBuilder(feedback);
-        if (quiz instanceof BlockQuiz bq) {
-            Topic t = bq.getTopic();
-            int before = user.getOpenedBlocks(t);
-            quizzes.finish(user, quiz);
-            int idx = words.indexOf(t);
-            sb.append("🎉 Тест пройден без ошибок: ").append(quiz.getCorrectCount()).append(" из ").append(quiz.getSize()).append("!\n");
-            if (user.isTopicCompleted(t)) sb.append("Тема «").append(esc(t.getName())).append("» полностью пройдена!");
-            else sb.append("Открыт блок ").append(before + 1).append(".");
-            Screen s = new Screen(sb.toString());
-            if (!user.isTopicCompleted(t)) s.row("📖 Учить блок " + (before + 1), "learn:" + idx + ":" + (before + 1));
-            return s.row("⬅ К теме", "t:" + idx).row("🏠 В меню", "menu");
+    private static Screen toScreen(QuizOutcome outcome) {
+        Screen s = new Screen(outcome.getText());
+        for (QuizOutcome.Action action : outcome.getActions()) {
+            s.row(action.getLabel(), action.getCommand());
         }
-        quizzes.finish(user, quiz);
-        sb.append("<b>Результат: ").append(quiz.getCorrectCount()).append(" из ").append(quiz.getSize())
-          .append(" (").append(percent).append("%)</b>");
-        if (!quiz.getMistakes().isEmpty()) {
-            sb.append("\n\nОшибки:\n");
-            int shown = 0;
-            for (Question m : quiz.getMistakes()) {
-                if (shown++ == 10) { sb.append("…и ещё ").append(quiz.getMistakes().size() - 10); break; }
-                sb.append("• ").append(esc(m.getWord().getForeign())).append(" — ").append(esc(m.getCorrectAnswer())).append('\n');
-            }
-        }
-        String again = quiz.getHistoryLabel().startsWith("Марафон") ? "mar" : "gen";
-        return new Screen(sb.toString()).row("🔄 Ещё раз", again).row("🏠 В меню", "menu");
+        return s;
     }
-
-    // ---------- Статистика ----------
 
     private Screen stats(User user) {
         int opened = 0;
@@ -236,7 +211,7 @@ public class BotController {
         StringBuilder perTopic = new StringBuilder();
         for (Topic t : words.getTopics()) {
             opened += user.getOpenedWords(t);
-            perTopic.append(t.getTitle()).append(": открыто ").append(user.getOpenedWords(t)).append(" из ")
+            perTopic.append(t.getName()).append(": открыто ").append(user.getOpenedWords(t)).append(" из ")
                     .append(t.getWordCount()).append(", блоков пройдено ").append(user.getPassedBlocks(t))
                     .append(" из ").append(t.getBlockCount()).append('\n');
         }

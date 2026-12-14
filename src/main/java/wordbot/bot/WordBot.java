@@ -12,15 +12,19 @@ import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class WordBot extends TelegramLongPollingBot {
     private final String username;
     private final BotController controller;
 
     public WordBot(String token, String username, BotController controller) {
-        super(token);
+        super(Objects.requireNonNull(token));
+        if (username == null || username.isBlank()) {
+            throw new IllegalArgumentException();
+        }
         this.username = username;
-        this.controller = controller;
+        this.controller = Objects.requireNonNull(controller);
     }
 
     @Override
@@ -37,7 +41,6 @@ public class WordBot extends TelegramLongPollingBot {
                 long chatId = update.getMessage().getChatId();
                 long userId = update.getMessage().getFrom().getId();
                 String text = update.getMessage().getText();
-                // Любой текст, кроме команд, ведёт в меню
                 Screen screen = controller.handle(userId, text.startsWith("/") ? text : "menu");
                 send(chatId, screen);
             }
@@ -58,7 +61,9 @@ public class WordBot extends TelegramLongPollingBot {
         try {
             execute(edit);
         } catch (TelegramApiException e) {
-            if (e.getMessage() == null || !e.getMessage().contains("not modified")) throw e;
+            if (e.getMessage() == null || !e.getMessage().contains("not modified")) {
+                throw e;
+            }
         }
         execute(AnswerCallbackQuery.builder().callbackQueryId(query.getId()).build());
     }
